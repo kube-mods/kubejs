@@ -7,7 +7,7 @@ import com.google.gson.JsonPrimitive;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.JsonOps;
-import dev.latvian.mods.kubejs.codec.KubeJSCodecs;
+import dev.latvian.mods.kubejs.codec.KubeJSCodecUtil;
 import dev.latvian.mods.kubejs.typings.Info;
 import dev.latvian.mods.kubejs.util.JsonUtils;
 import dev.latvian.mods.rhino.Context;
@@ -168,7 +168,7 @@ public interface TextWrapper {
 		var json = JsonUtils.objectOf(cx, o);
 
 		if (json != null) {
-			return KubeJSCodecs.fromJsonOrThrow(json, ClickEvent.CODEC);
+			return KubeJSCodecUtil.fromJsonOrThrow(json, ClickEvent.CODEC);
 		}
 
 		var s = o.toString();
