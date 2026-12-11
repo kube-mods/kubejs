@@ -8,12 +8,17 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 public record SyncStagesPayload(Collection<String> stages) implements CustomPacketPayload {
 	public static final StreamCodec<ByteBuf, SyncStagesPayload> STREAM_CODEC = StreamCodec.composite(
 		ByteBufCodecs.collection(ArrayList::new, ByteBufCodecs.STRING_UTF8), SyncStagesPayload::stages,
 		SyncStagesPayload::new
 	);
+
+	public SyncStagesPayload {
+		stages = List.copyOf(stages);
+	}
 
 	@Override
 	public Type<?> type() {
