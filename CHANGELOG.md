@@ -3,6 +3,9 @@
 ## Unreleased
 - /
 
+## [8.0.9] - 2026-12-11
+- /
+
 ## [8.0.8] - 2026-11-01
 
 - Fixed dynamic resource bindings not loading from mod jars (#1201)
