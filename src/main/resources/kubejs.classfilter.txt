@@ -51,6 +51,10 @@
 - dev.latvian.mods.kubejs.plugin
 - dev.latvian.mods.kubejs.core
 
+# Rhino
++ ev.latvian.mods.rhino.type
+- dev.latvian.mods.rhino
+
 # Minecraft
 + net.minecraft
 - net.minecraft.Util
