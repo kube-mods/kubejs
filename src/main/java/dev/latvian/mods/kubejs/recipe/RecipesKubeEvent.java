@@ -55,6 +55,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
@@ -326,16 +327,26 @@ public class RecipesKubeEvent implements KubeEvent {
 			.peek(this::addToExport)
 			.collect(Collectors.toConcurrentMap(KubeRecipe::getOrCreateId, recipe -> recipe.json, (a, b) -> b)));
 
-		map.putAll(addedRecipes.parallelStream()
+		var added = addedRecipes.parallelStream()
 			.filter(RECIPE_NOT_REMOVED)
 			.map(KubeRecipe::serializeChanges)
-			.peek(this::addToExport)
-			.collect(Collectors.toConcurrentMap(KubeRecipe::getOrCreateId, recipe -> recipe.json, (a, b) -> {
+			.toList();
+
+		var customRecipes = new LinkedHashMap<ResourceLocation, JsonElement>(added.size());
+
+		for (var recipe : added) {
+			var id = recipe.getOrCreateId();
+			addToExport(recipe);
+			var existing = customRecipes.put(id, recipe.json);
+
+			if (existing != null) {
 				ConsoleJS.SERVER.warn("KubeJS has found two recipes with the same ID in your custom recipes! Picking the last one encountered!");
-				ConsoleJS.SERVER.warn("Recipe A JSON: " + a);
-				ConsoleJS.SERVER.warn("Recipe B JSON: " + b);
-				return b;
-			})));
+				ConsoleJS.SERVER.warn("Recipe A JSON: " + existing);
+				ConsoleJS.SERVER.warn("Recipe B JSON: " + recipe.json);
+			}
+		}
+
+		map.putAll(customRecipes);
 
 		ConsoleJS.SERVER.info("KubeJS modifications to recipe manager finished in %s".formatted(timer.stop()));
 	}
