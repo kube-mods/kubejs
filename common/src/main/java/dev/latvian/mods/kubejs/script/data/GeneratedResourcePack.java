@@ -35,7 +35,7 @@ public abstract class GeneratedResourcePack implements ExportablePackResources {
 	}
 
 	public static void scanForInvalidFiles(String pathName, Path path) throws IOException {
-		for (var p : Files.list(path).filter(Files::isDirectory).flatMap(GeneratedResourcePack::tryWalk).filter(Files::isRegularFile).filter(Files::isReadable).toList()) {
+		for (var p : Files.list(path).filter(Files::isDirectory).flatMap(GeneratedResourcePack::tryWalk).filter(Files::isRegularFile).toList()) {
 			try {
 				var fileName = p.getFileName().toString();
 				var fileNameLC = fileName.toLowerCase();
