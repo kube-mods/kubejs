@@ -495,12 +495,16 @@ public class RecipesKubeEvent implements KubeEvent {
 		var dstring = (DevProperties.get().logModifiedRecipes || ConsoleJS.SERVER.shouldPrintDebug()) ? (": IN " + match + " -> " + with) : "";
 
 		forEachRecipe(cx, filter, r -> {
-			if (r.replaceInput(new RecipeScriptContext.Impl(cx, r), match, with)) {
-				if (DevProperties.get().logModifiedRecipes) {
-					ConsoleJS.SERVER.info("~ " + r + dstring);
-				} else if (ConsoleJS.SERVER.shouldPrintDebug()) {
-					ConsoleJS.SERVER.debug("~ " + r + dstring);
+			try {
+				if (r.replaceInput(new RecipeScriptContext.Impl(cx, r), match, with)) {
+					if (DevProperties.get().logModifiedRecipes) {
+						ConsoleJS.SERVER.info("~ " + r + dstring);
+					} else if (ConsoleJS.SERVER.shouldPrintDebug()) {
+						ConsoleJS.SERVER.debug("~ " + r + dstring);
+					}
 				}
+			} catch (RuntimeException ex) {
+				ConsoleJS.SERVER.warn("Failed to replace input in recipe " + r, ex);
 			}
 		});
 	}
@@ -509,12 +513,16 @@ public class RecipesKubeEvent implements KubeEvent {
 		var dstring = (DevProperties.get().logModifiedRecipes || ConsoleJS.SERVER.shouldPrintDebug()) ? (": OUT " + match + " -> " + with) : "";
 
 		forEachRecipe(cx, filter, r -> {
-			if (r.replaceOutput(new RecipeScriptContext.Impl(cx, r), match, with)) {
-				if (DevProperties.get().logModifiedRecipes) {
-					ConsoleJS.SERVER.info("~ " + r + dstring);
-				} else if (ConsoleJS.SERVER.shouldPrintDebug()) {
-					ConsoleJS.SERVER.debug("~ " + r + dstring);
+			try {
+				if (r.replaceOutput(new RecipeScriptContext.Impl(cx, r), match, with)) {
+					if (DevProperties.get().logModifiedRecipes) {
+						ConsoleJS.SERVER.info("~ " + r + dstring);
+					} else if (ConsoleJS.SERVER.shouldPrintDebug()) {
+						ConsoleJS.SERVER.debug("~ " + r + dstring);
+					}
 				}
+			} catch (RuntimeException ex) {
+				ConsoleJS.SERVER.warn("Failed to replace output in recipe " + r, ex);
 			}
 		});
 	}
