@@ -69,6 +69,7 @@ public class KubeJSCommands {
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		Predicate<CommandSourceStack> spOrOP = (source) -> source.getServer().isSingleplayer() || source.hasPermission(2);
 		var cmd = Commands.literal("kubejs")
+			.requires(spOrOP)
 			.then(Commands.literal("help")
 				.executes(context -> help(context.getSource()))
 			)
