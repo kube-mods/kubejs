@@ -35,6 +35,11 @@ public class BlockLeftClickedKubeEvent implements KubePlayerEvent {
 		return event.getEntity().getItemInHand(event.getHand());
 	}
 
+	@Info("The action of the left click, for example to tell the press apart from the release.")
+	public PlayerInteractEvent.LeftClickBlock.Action getAction() {
+		return event.getAction();
+	}
+
 	@Info("The face of the block that was left clicked.")
 	@Nullable
 	public Direction getFacing() {
